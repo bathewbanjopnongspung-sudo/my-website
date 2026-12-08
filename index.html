@@ -766,11 +766,7 @@
       "admin_homestay": "meghalaya500"
     };
 
-    const DEFAULT_GALLERY = [
-      { src: "images/hero-sunrise.jpg", caption: "Sunrise over the sea of clouds at Nongjrong" },
-      { src: "images/homestay-exterior.jpg", caption: "Ridge-top houses near Nongjrong viewpoint" },
-      { src: "images/sea-of-clouds.jpg", caption: "Sea of clouds – the magic of Nongjrong" },
-      { src: "images/dorm-bed.jpg", caption: "Clean & simple dorm bed at the homestay" }
+   const DEFAULT_GALLERY = [];
     ];
 
     // ========== STATE ==========
@@ -789,12 +785,13 @@
         gallery = savedGallery ? JSON.parse(savedGallery) : [...DEFAULT_GALLERY];
       } catch (e) {
         gallery = [...DEFAULT_GALLERY];
-      }
+    const savedGallery = localStorage.getItem("nongjrong_gallery");
 
-      const savedSite = localStorage.getItem("nongjrong_site");
-      if (savedSite) {
-        try {
-          siteData = { ...siteData, ...JSON.parse(savedSite) };
+gallery = savedGallery
+  ? JSON.parse(savedGallery).filter(item =>
+      item.src && item.src.startsWith("data:image/")
+    )
+  : [];
         } catch (e) {}
       }
 
